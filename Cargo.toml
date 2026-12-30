@@ -1,0 +1,35 @@
+[workspace]
+resolver = "3"
+members = ["crates/core", "crates/fs", "crates/ops", "crates/ipc", "crates/shell", "crates/hang-ext", "crates/index", "crates/app", "benches"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[workspace.dependencies]
+rx-core = { path = "crates/core" }
+rx-fs = { path = "crates/fs" }
+rx-ops = { path = "crates/ops" }
+rx-ipc = { path = "crates/ipc" }
+rx-index = { path = "crates/index" }
+gpui = "=0.3.0"
+gpui_platform = "=0.3.0"
+windows = "0.101"
+
+# Dependencias optimizadas tambien en desarrollo: la interfaz es inusable sin esto.
+[profile.dev.package."*"]
+opt-level = 2
+
+[profile.release]
+lto = "thin"
+codegen-units = 4
+debug = "line-tables-only"
+
+# Para iterar: casi tan rapido como release, sin el coste de LTO. `cargo build --profile fast`
+[profile.fast]
+inherits = "release"
+lto = "off"
+codegen-units = 16
+incremental = true
+debug = false

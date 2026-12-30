@@ -1,0 +1,13 @@
+[package]
+name = "rx-hang-ext"
+description = "Extension de menu que se cuelga a proposito. Solo para las pruebas de rexplorer-shell."
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+windows-core = "0.101.0"
+windows = { workspace = true, features = ["Win32_Foundation", "Win32_System_Com"] }
